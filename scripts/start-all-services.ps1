@@ -17,7 +17,7 @@ foreach ($service in $services) {
         continue
     }
 
-    $cmd = "Set-Location '$servicePath'; mvn --% quarkus:dev -Dquarkus.enforceBuildGoal=false"
+    $cmd = "Set-Location '$servicePath'; cmd /c \"mvn quarkus:dev -Dquarkus.enforceBuildGoal=false\""
     Start-Process powershell -ArgumentList '-NoExit', '-Command', $cmd | Out-Null
     Write-Output "Started: $service"
 }

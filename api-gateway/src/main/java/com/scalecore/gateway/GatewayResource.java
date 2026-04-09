@@ -39,21 +39,21 @@ public class GatewayResource {
 
     @GET
     @Path("/users")
-    @RolesAllowed({"admin", "user"})
+    @RolesAllowed({"ADMIN", "USER"})
     public Response users(@HeaderParam("Authorization") String authorizationHeader) {
         return forward("GET", gatewayConfig.services().user() + "/users", authorizationHeader, null);
     }
 
     @POST
     @Path("/orders")
-    @RolesAllowed("user")
+    @RolesAllowed("USER")
     public Response createOrder(@HeaderParam("Authorization") String authorizationHeader, String body) {
         return forward("POST", gatewayConfig.services().order() + "/orders", authorizationHeader, body);
     }
 
     @GET
     @Path("/products")
-    @RolesAllowed({"admin", "user"})
+    @RolesAllowed({"ADMIN", "USER"})
     public Response products(@HeaderParam("Authorization") String authorizationHeader) {
         return forward("GET", gatewayConfig.services().product() + "/products", authorizationHeader, null);
     }
