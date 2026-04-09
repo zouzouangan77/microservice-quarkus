@@ -48,9 +48,7 @@ public class OrderService {
             return oi;
         }).toList();
 
-        order.totalAmount = order.items.stream()
-            .map(i -> i.unitPrice.multiply(BigDecimal.valueOf(i.quantity)))
-            .reduce(BigDecimal.ZERO, BigDecimal::add);
+        order.totalAmount = calculateTotal(order.items);
 
         // 2. Persister EN PREMIER — si Kafka échoue, on peut rejouer
         order.persist();
@@ -75,6 +73,18 @@ public class OrderService {
                                       String role, Order.OrderStatus newStatus) {
         Order order = findOrderSecure(orderId, requesterId, role);
 
+        applyTransition(order, newStatus);
+
+        return OrderResponse.from(order);
+    }
+
+    BigDecimal calculateTotal(List<OrderItem> items) {
+        return items.stream()
+            .map(i -> i.unitPrice.multiply(BigDecimal.valueOf(i.quantity)))
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    void applyTransition(Order order, Order.OrderStatus newStatus) {
         // Valide la transition via la machine à états de l'entité
         order.transitionTo(newStatus);
 
@@ -82,8 +92,6 @@ public class OrderService {
         if (newStatus == Order.OrderStatus.CANCELLED) {
             orderCancelledEmitter.send(OrderCancelledEvent.from(order));
         }
-
-        return OrderResponse.from(order);
     }
 
     @Transactional
