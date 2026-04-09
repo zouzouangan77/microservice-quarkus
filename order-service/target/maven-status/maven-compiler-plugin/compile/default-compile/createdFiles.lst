@@ -1,3 +1,13 @@
-com\scalecore\order\CreateOrderRequest.class
-com\scalecore\order\OrderResource.class
-com\scalecore\order\OrderEntity.class
+com\scalecore\order\service\OrderService.class
+com\scalecore\order\event\OrderCreatedEvent.class
+com\scalecore\order\dto\OrderRequest.class
+com\scalecore\order\dto\OrderResponse.class
+com\scalecore\order\event\OrderCreatedEvent$ItemDetail.class
+com\scalecore\order\resource\OrderResource.class
+com\scalecore\order\event\OrderCancelledEvent$ItemDetail.class
+com\scalecore\order\dto\OrderRequest$Item.class
+com\scalecore\order\event\OrderCancelledEvent.class
+com\scalecore\order\entity\Order$OrderStatus.class
+com\scalecore\order\entity\OrderItem.class
+com\scalecore\order\entity\Order.class
+com\scalecore\order\dto\OrderResponse$Item.class

@@ -1,3 +1,8 @@
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\order-service\src\main\java\com\scalecore\order\CreateOrderRequest.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\order-service\src\main\java\com\scalecore\order\OrderEntity.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\order-service\src\main\java\com\scalecore\order\OrderResource.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\order-service\src\main\java\com\scalecore\order\dto\OrderRequest.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\order-service\src\main\java\com\scalecore\order\dto\OrderResponse.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\order-service\src\main\java\com\scalecore\order\entity\Order.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\order-service\src\main\java\com\scalecore\order\entity\OrderItem.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\order-service\src\main\java\com\scalecore\order\event\OrderCancelledEvent.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\order-service\src\main\java\com\scalecore\order\event\OrderCreatedEvent.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\order-service\src\main\java\com\scalecore\order\resource\OrderResource.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\order-service\src\main\java\com\scalecore\order\service\OrderService.java
