@@ -40,10 +40,17 @@ Exemple pour auth-service:
 mvn -pl auth-service quarkus:dev
 ```
 
+Sous PowerShell (recommande pour cette workspace):
+
+```powershell
+Set-Location auth-service; mvn --% quarkus:dev -Dquarkus.enforceBuildGoal=false
+```
+
 ## Flux principal
 
 1. Le client demande un token via gateway: `POST /gateway/auth/token`
-2. Auth Service genere le JWT
+2. Le gateway relaie vers `auth-service` sur `POST /auth/login`
+3. Auth Service genere le JWT
 3. Gateway et services valident le JWT (`@RolesAllowed`)
 4. Une creation de commande dans order-service publie `order.created`
 5. Product Service consomme `order.created` et met a jour le stock
@@ -55,7 +62,7 @@ mvn -pl auth-service quarkus:dev
 ```bash
 curl -X POST http://localhost:8080/gateway/auth/token \
   -H "Content-Type: application/json" \
-  -d '{"username":"alice","role":"user"}'
+  -d '{"email":"alice@example.com","password":"secret123"}'
 ```
 
 ### 2) Liste des produits via gateway
@@ -71,5 +78,14 @@ curl http://localhost:8080/gateway/products \
 curl -X POST http://localhost:8080/gateway/orders \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer <TOKEN>" \
-  -d '{"productId":1,"quantity":2}'
+  -d '{
+    "items": [
+      {
+        "productId": "11111111-1111-1111-1111-111111111111",
+        "productName": "Produit Demo",
+        "quantity": 2,
+        "unitPrice": 19.99
+      }
+    ]
+  }'
 ```
