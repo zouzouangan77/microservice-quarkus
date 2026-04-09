@@ -46,6 +46,26 @@ Sous PowerShell (recommande pour cette workspace):
 Set-Location auth-service; mvn --% quarkus:dev -Dquarkus.enforceBuildGoal=false
 ```
 
+## Scripts utilitaires PowerShell
+
+Demarrer les 5 services Quarkus dans des terminaux separes:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\start-all-services.ps1
+```
+
+Arreter les 5 services (ports 8080 a 8084):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\stop-all-services.ps1
+```
+
+Mode simulation (sans arret):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\stop-all-services.ps1 -DryRun
+```
+
 ## Flux principal
 
 1. Le client demande un token via gateway: `POST /gateway/auth/token`

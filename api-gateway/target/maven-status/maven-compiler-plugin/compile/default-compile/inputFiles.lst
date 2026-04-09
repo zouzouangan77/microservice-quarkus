@@ -1,5 +1,5 @@
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\api-gateway\src\main\java\com\scalecore\gateway\config\GatewayConfig.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\api-gateway\src\main\java\com\scalecore\gateway\filter\JwtAuthFilter.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\api-gateway\src\main\java\com\scalecore\gateway\filter\RateLimitFilter.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\api-gateway\src\main\java\com\scalecore\gateway\GatewayResource.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\api-gateway\src\main\java\com\scalecore\gateway\routing\ProxyResource.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\api-gateway\src\main\java\com\scalecore\gateway\config\GatewayConfig.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\api-gateway\src\main\java\com\scalecore\gateway\filter\JwtAuthFilter.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\api-gateway\src\main\java\com\scalecore\gateway\filter\RateLimitFilter.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\api-gateway\src\main\java\com\scalecore\gateway\GatewayResource.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\api-gateway\src\main\java\com\scalecore\gateway\routing\ProxyResource.java

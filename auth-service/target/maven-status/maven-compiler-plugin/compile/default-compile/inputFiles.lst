@@ -1,6 +1,6 @@
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\auth-service\src\main\java\com\scalecore\auth\dto\LoginRequest.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\auth-service\src\main\java\com\scalecore\auth\dto\RegisterRequest.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\auth-service\src\main\java\com\scalecore\auth\dto\TokenResponse.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\auth-service\src\main\java\com\scalecore\auth\entity\User.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\auth-service\src\main\java\com\scalecore\auth\resource\AuthResource.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\auth-service\src\main\java\com\scalecore\auth\service\AuthService.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\auth-service\src\main\java\com\scalecore\auth\dto\LoginRequest.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\auth-service\src\main\java\com\scalecore\auth\dto\RegisterRequest.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\auth-service\src\main\java\com\scalecore\auth\dto\TokenResponse.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\auth-service\src\main\java\com\scalecore\auth\entity\User.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\auth-service\src\main\java\com\scalecore\auth\resource\AuthResource.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\auth-service\src\main\java\com\scalecore\auth\service\AuthService.java
