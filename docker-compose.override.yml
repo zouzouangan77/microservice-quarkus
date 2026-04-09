@@ -40,7 +40,7 @@ services:
     command:
       - bash
       - -lc
-      - ./scripts/wait-for-it.sh kafka:29092 -- ./scripts/wait-for-it.sh auth-db:5432 -- mvn -pl auth-service quarkus:dev -Dquarkus.http.host=0.0.0.0 -Dquarkus.enforceBuildGoal=false
+      - ./scripts/wait-for-it.sh kafka:29092 -- ./scripts/wait-for-it.sh auth-db:5432 -- mvn -B -pl auth-service quarkus:dev -DskipTests -Ddebug=false -Dquarkus.http.host=0.0.0.0 -Dquarkus.enforceBuildGoal=false -Dquarkus.test.continuous-testing=disabled -Dquarkus.analytics.disabled=true
     volumes:
       - ./:/workspace
       - ./keys/privateKey.pem:/workspace/keys/privateKey.pem:ro
@@ -65,6 +65,8 @@ services:
         condition: service_completed_successfully
     ports:
       - "8081:8081"
+    networks:
+      - microservices-net
 
   user-service:
     image: maven:3.9.8-eclipse-temurin-21
@@ -74,7 +76,7 @@ services:
     command:
       - bash
       - -lc
-      - ./scripts/wait-for-it.sh kafka:29092 -- ./scripts/wait-for-it.sh user-db:5432 -- mvn -pl user-service quarkus:dev -Dquarkus.http.host=0.0.0.0 -Dquarkus.enforceBuildGoal=false
+      - ./scripts/wait-for-it.sh kafka:29092 -- ./scripts/wait-for-it.sh user-db:5432 -- mvn -B -pl user-service quarkus:dev -DskipTests -Ddebug=false -Dquarkus.http.host=0.0.0.0 -Dquarkus.enforceBuildGoal=false -Dquarkus.test.continuous-testing=disabled -Dquarkus.analytics.disabled=true
     volumes:
       - ./:/workspace
       - ./keys/publicKey.pem:/workspace/keys/publicKey.pem:ro
@@ -96,6 +98,8 @@ services:
         condition: service_completed_successfully
     ports:
       - "8082:8082"
+    networks:
+      - microservices-net
 
   order-service:
     image: maven:3.9.8-eclipse-temurin-21
@@ -105,7 +109,7 @@ services:
     command:
       - bash
       - -lc
-      - ./scripts/wait-for-it.sh kafka:29092 -- ./scripts/wait-for-it.sh order-db:5432 -- mvn -pl order-service quarkus:dev -Dquarkus.http.host=0.0.0.0 -Dquarkus.enforceBuildGoal=false
+      - ./scripts/wait-for-it.sh kafka:29092 -- ./scripts/wait-for-it.sh order-db:5432 -- mvn -B -pl order-service quarkus:dev -DskipTests -Ddebug=false -Dquarkus.http.host=0.0.0.0 -Dquarkus.enforceBuildGoal=false -Dquarkus.test.continuous-testing=disabled -Dquarkus.analytics.disabled=true
     volumes:
       - ./:/workspace
       - ./keys/publicKey.pem:/workspace/keys/publicKey.pem:ro
@@ -127,6 +131,8 @@ services:
         condition: service_completed_successfully
     ports:
       - "8083:8083"
+    networks:
+      - microservices-net
 
   product-service:
     image: maven:3.9.8-eclipse-temurin-21
@@ -136,7 +142,7 @@ services:
     command:
       - bash
       - -lc
-      - ./scripts/wait-for-it.sh kafka:29092 -- ./scripts/wait-for-it.sh product-db:5432 -- mvn -pl product-service quarkus:dev -Dquarkus.http.host=0.0.0.0 -Dquarkus.enforceBuildGoal=false
+      - ./scripts/wait-for-it.sh kafka:29092 -- ./scripts/wait-for-it.sh product-db:5432 -- mvn -B -pl product-service quarkus:dev -DskipTests -Ddebug=false -Dquarkus.http.host=0.0.0.0 -Dquarkus.enforceBuildGoal=false -Dquarkus.test.continuous-testing=disabled -Dquarkus.analytics.disabled=true
     volumes:
       - ./:/workspace
       - ./keys/publicKey.pem:/workspace/keys/publicKey.pem:ro
@@ -158,6 +164,8 @@ services:
         condition: service_completed_successfully
     ports:
       - "8084:8084"
+    networks:
+      - microservices-net
 
   api-gateway:
     image: maven:3.9.8-eclipse-temurin-21
@@ -167,12 +175,13 @@ services:
     command:
       - bash
       - -lc
-      - ./scripts/wait-for-it.sh gateway-db:5432 -- ./scripts/wait-for-it.sh auth-service:8081 -- ./scripts/wait-for-it.sh user-service:8082 -- ./scripts/wait-for-it.sh order-service:8083 -- ./scripts/wait-for-it.sh product-service:8084 -- mvn -pl api-gateway quarkus:dev -Dquarkus.http.host=0.0.0.0 -Dquarkus.enforceBuildGoal=false
+      - ./scripts/wait-for-it.sh gateway-db:5432 -- ./scripts/wait-for-it.sh auth-service:8081 -- ./scripts/wait-for-it.sh user-service:8082 -- ./scripts/wait-for-it.sh order-service:8083 -- ./scripts/wait-for-it.sh product-service:8084 -- mvn -B -pl api-gateway quarkus:dev -DskipTests -Ddebug=false -Dquarkus.http.host=0.0.0.0 -Dquarkus.enforceBuildGoal=false -Dquarkus.test.continuous-testing=disabled -Dquarkus.analytics.disabled=true
     volumes:
       - ./:/workspace
       - ./keys/publicKey.pem:/workspace/keys/publicKey.pem:ro
       - maven-repo:/root/.m2
     environment:
+      WAIT_FOR_IT_TIMEOUT: 900
       QUARKUS_HTTP_PORT: 8080
       QUARKUS_DATASOURCE_USERNAME: ${GATEWAY_DB_USER}
       QUARKUS_DATASOURCE_PASSWORD: ${GATEWAY_DB_PASSWORD}
@@ -198,6 +207,9 @@ services:
         condition: service_started
     ports:
       - "8080:8080"
+    networks:
+      - microservices-net
+    restart: on-failure
 
 volumes:
   maven-repo:

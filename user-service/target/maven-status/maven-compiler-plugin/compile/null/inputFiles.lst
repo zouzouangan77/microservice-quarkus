@@ -1,8 +1,8 @@
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\user-service\src\main\java\com\scalecore\user\dto\PagedResponse.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\user-service\src\main\java\com\scalecore\user\dto\UpdateUserRequest.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\user-service\src\main\java\com\scalecore\user\dto\UserResponse.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\user-service\src\main\java\com\scalecore\user\entity\User.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\user-service\src\main\java\com\scalecore\user\entity\UserProfile.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\user-service\src\main\java\com\scalecore\user\exception\GlobalExceptionMapper.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\user-service\src\main\java\com\scalecore\user\resource\UserResource.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\user-service\src\main\java\com\scalecore\user\service\UserService.java
+/workspace/user-service/src/main/java/com/scalecore/user/dto/PagedResponse.java
+/workspace/user-service/src/main/java/com/scalecore/user/dto/UpdateUserRequest.java
+/workspace/user-service/src/main/java/com/scalecore/user/dto/UserResponse.java
+/workspace/user-service/src/main/java/com/scalecore/user/entity/User.java
+/workspace/user-service/src/main/java/com/scalecore/user/entity/UserProfile.java
+/workspace/user-service/src/main/java/com/scalecore/user/exception/GlobalExceptionMapper.java
+/workspace/user-service/src/main/java/com/scalecore/user/resource/UserResource.java
+/workspace/user-service/src/main/java/com/scalecore/user/service/UserService.java
