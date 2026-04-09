@@ -26,7 +26,8 @@ public class JwtAuthFilter implements ContainerRequestFilter {
         "api/auth/login",
         "api/auth/register",
         "q/health",
-        "gateway/auth/token"
+        "gateway/auth/token",
+        "gateway/auth/register"
     );
 
     @Inject
