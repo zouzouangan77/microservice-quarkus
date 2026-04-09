@@ -1,3 +1,7 @@
-com\scalecore\auth\AuthResource.class
-com\scalecore\auth\LoginRequest.class
-com\scalecore\auth\AuthResource$TokenResponse.class
+com\scalecore\auth\entity\User$Role.class
+com\scalecore\auth\entity\User.class
+com\scalecore\auth\dto\RegisterRequest.class
+com\scalecore\auth\resource\AuthResource.class
+com\scalecore\auth\dto\LoginRequest.class
+com\scalecore\auth\dto\TokenResponse.class
+com\scalecore\auth\service\AuthService.class
