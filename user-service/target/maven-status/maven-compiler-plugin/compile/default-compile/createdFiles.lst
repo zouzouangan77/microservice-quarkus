@@ -1,0 +1,3 @@
+com\scalecore\user\CreateUserRequest.class
+com\scalecore\user\UserEntity.class
+com\scalecore\user\UserResource.class

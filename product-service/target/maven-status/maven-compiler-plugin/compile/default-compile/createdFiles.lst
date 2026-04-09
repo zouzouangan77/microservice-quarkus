@@ -1,0 +1,4 @@
+com\scalecore\product\StockEventConsumer.class
+com\scalecore\product\CreateProductRequest.class
+com\scalecore\product\ProductResource.class
+com\scalecore\product\ProductEntity.class

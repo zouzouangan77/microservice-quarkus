@@ -1,0 +1,3 @@
+com\scalecore\auth\AuthResource.class
+com\scalecore\auth\LoginRequest.class
+com\scalecore\auth\AuthResource$TokenResponse.class

@@ -1,0 +1,3 @@
+com\scalecore\order\CreateOrderRequest.class
+com\scalecore\order\OrderResource.class
+com\scalecore\order\OrderEntity.class
