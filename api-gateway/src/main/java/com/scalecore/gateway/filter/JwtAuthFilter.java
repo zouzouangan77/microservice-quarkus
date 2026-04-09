@@ -34,10 +34,11 @@ public class JwtAuthFilter implements ContainerRequestFilter {
 
     @Override
     public void filter(ContainerRequestContext ctx) {
-        String path = ctx.getUriInfo().getPath();
+        String rawPath = ctx.getUriInfo().getPath();
+        String path = rawPath == null ? "" : (rawPath.startsWith("/") ? rawPath.substring(1) : rawPath);
 
         // Laisser passer les routes publiques
-        if (PUBLIC_PATHS.stream().anyMatch(path::startsWith)) {
+        if (isPublicPath(path)) {
             return;
         }
 
@@ -66,6 +67,10 @@ public class JwtAuthFilter implements ContainerRequestFilter {
         } catch (ParseException e) {
             abort(ctx, 401, "Token invalide");
         }
+    }
+
+    private boolean isPublicPath(String path) {
+        return PUBLIC_PATHS.stream().anyMatch(p -> path.equals(p) || path.startsWith(p + "/"));
     }
 
     private void abort(ContainerRequestContext ctx, int status, String message) {

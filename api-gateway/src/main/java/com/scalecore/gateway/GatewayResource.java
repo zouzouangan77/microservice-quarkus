@@ -34,7 +34,7 @@ public class GatewayResource {
     @Path("/auth/token")
     @PermitAll
     public Response getToken(String body) {
-        return forward("POST", gatewayConfig.services().auth() + "/auth/token", null, body);
+        return forward("POST", gatewayConfig.services().auth() + "/auth/login", null, body);
     }
 
     @GET
