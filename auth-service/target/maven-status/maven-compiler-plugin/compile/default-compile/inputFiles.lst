@@ -3,4 +3,5 @@ C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\auth-service\s
 C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\auth-service\src\main\java\com\scalecore\auth\dto\TokenResponse.java
 C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\auth-service\src\main\java\com\scalecore\auth\entity\User.java
 C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\auth-service\src\main\java\com\scalecore\auth\resource\AuthResource.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\auth-service\src\main\java\com\scalecore\auth\service\AuthSeedService.java
 C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\auth-service\src\main\java\com\scalecore\auth\service\AuthService.java

@@ -1,0 +1,64 @@
+{
+  "categories": [
+    {
+      "name": "Electronique",
+      "slug": "electronique",
+      "active": true
+    },
+    {
+      "name": "Ordinateurs",
+      "slug": "ordinateurs",
+      "parentSlug": "electronique",
+      "active": true
+    },
+    {
+      "name": "Accessoires",
+      "slug": "accessoires",
+      "parentSlug": "electronique",
+      "active": true
+    },
+    {
+      "name": "Maison",
+      "slug": "maison",
+      "active": true
+    }
+  ],
+  "products": [
+    {
+      "name": "Laptop Pro 14",
+      "slug": "laptop-pro-14",
+      "description": "Ultrabook 14 pouces pour dev et bureautique.",
+      "price": 1299.90,
+      "stock": 18,
+      "categorySlug": "ordinateurs",
+      "active": true
+    },
+    {
+      "name": "Clavier Mecanique TKL",
+      "slug": "clavier-mecanique-tkl",
+      "description": "Clavier compact switch tactile.",
+      "price": 89.90,
+      "stock": 42,
+      "categorySlug": "accessoires",
+      "active": true
+    },
+    {
+      "name": "Souris Ergonomique",
+      "slug": "souris-ergonomique",
+      "description": "Souris verticale sans fil.",
+      "price": 49.90,
+      "stock": 36,
+      "categorySlug": "accessoires",
+      "active": true
+    },
+    {
+      "name": "Lampe LED Bureau",
+      "slug": "lampe-led-bureau",
+      "description": "Lampe LED reglable avec variateur.",
+      "price": 39.50,
+      "stock": 25,
+      "categorySlug": "maison",
+      "active": true
+    }
+  ]
+}

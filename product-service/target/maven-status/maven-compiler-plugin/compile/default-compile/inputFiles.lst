@@ -12,5 +12,6 @@ C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\product-servic
 C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\product-service\src\main\java\com\scalecore\product\event\OrderCreatedEvent.java
 C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\product-service\src\main\java\com\scalecore\product\event\OrderCreatedEventDeserializer.java
 C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\product-service\src\main\java\com\scalecore\product\resource\ProductResource.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\product-service\src\main\java\com\scalecore\product\service\ProductCatalogSeedService.java
 C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\product-service\src\main\java\com\scalecore\product\service\ProductService.java
 C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\product-service\src\main\java\com\scalecore\product\service\StockService.java

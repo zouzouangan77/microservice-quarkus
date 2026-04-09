@@ -5,4 +5,5 @@
 /workspace/user-service/src/main/java/com/scalecore/user/entity/UserProfile.java
 /workspace/user-service/src/main/java/com/scalecore/user/exception/GlobalExceptionMapper.java
 /workspace/user-service/src/main/java/com/scalecore/user/resource/UserResource.java
+/workspace/user-service/src/main/java/com/scalecore/user/service/UserSeedService.java
 /workspace/user-service/src/main/java/com/scalecore/user/service/UserService.java

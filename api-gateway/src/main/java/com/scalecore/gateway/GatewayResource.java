@@ -37,6 +37,13 @@ public class GatewayResource {
         return forward("POST", gatewayConfig.services().auth() + "/auth/login", null, body);
     }
 
+    @POST
+    @Path("/auth/register")
+    @PermitAll
+    public Response register(String body) {
+        return forward("POST", gatewayConfig.services().auth() + "/auth/register", null, body);
+    }
+
     @GET
     @Path("/users")
     @RolesAllowed({"ADMIN", "USER"})

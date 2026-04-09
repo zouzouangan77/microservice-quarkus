@@ -20,6 +20,9 @@ Architecture microservices avec Quarkus, PostgreSQL (database per service), Kafk
 - `keys/publicKey.pem`: cle publique JWT (verif partages)
 - `scripts/init-kafka-topics.sh`: creation auto des topics `order.created` et `order.cancelled`
 - `scripts/wait-for-it.sh`: attente d'un host:port avant demarrage
+- `auth-service/src/main/resources/seed/users.json`: utilisateurs seedes (admin/user)
+- `user-service/src/main/resources/seed/users.json`: profils users seedes pour user-service
+- `product-service/src/main/resources/seed/product-catalog.json`: categories + produits seedes
 
 ## Pre-requis
 
@@ -67,6 +70,12 @@ Notes:
 - Les 5 services Quarkus tournent en `quarkus:dev` dans des conteneurs Maven.
 - Le code source local est monte pour hot reload.
 - Les cles JWT sont montees depuis `./keys`.
+- Les utilisateurs seedes sont charges au demarrage (auth-service et user-service).
+- Le catalogue categories/produits est charge depuis le fichier JSON de product-service.
+
+Comptes precharges (demarrage):
+- ADMIN: `admin@scalecore.local` / `admin`
+- USER: `user@scalecore.local` / `user12345`
 
 ## Build
 

@@ -3,4 +3,5 @@
 /workspace/auth-service/src/main/java/com/scalecore/auth/dto/TokenResponse.java
 /workspace/auth-service/src/main/java/com/scalecore/auth/entity/User.java
 /workspace/auth-service/src/main/java/com/scalecore/auth/resource/AuthResource.java
+/workspace/auth-service/src/main/java/com/scalecore/auth/service/AuthSeedService.java
 /workspace/auth-service/src/main/java/com/scalecore/auth/service/AuthService.java

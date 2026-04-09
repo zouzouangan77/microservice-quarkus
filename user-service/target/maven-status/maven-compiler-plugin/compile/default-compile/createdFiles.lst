@@ -1,9 +1,12 @@
 com\scalecore\user\entity\User$Role.class
 com\scalecore\user\resource\UserResource.class
+com\scalecore\user\service\UserSeedService.class
 com\scalecore\user\dto\PagedResponse.class
-com\scalecore\user\exception\GlobalExceptionMapper.class
 com\scalecore\user\service\UserService.class
-com\scalecore\user\dto\UserResponse.class
 com\scalecore\user\entity\User.class
-com\scalecore\user\dto\UpdateUserRequest.class
 com\scalecore\user\entity\UserProfile.class
+com\scalecore\user\service\UserSeedService$SeedUser.class
+com\scalecore\user\exception\GlobalExceptionMapper.class
+com\scalecore\user\service\UserSeedService$SeedUsersFile.class
+com\scalecore\user\dto\UserResponse.class
+com\scalecore\user\dto\UpdateUserRequest.class

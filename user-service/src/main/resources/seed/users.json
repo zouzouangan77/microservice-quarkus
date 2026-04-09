@@ -1,0 +1,16 @@
+{
+  "users": [
+    {
+      "email": "admin@scalecore.local",
+      "name": "ScaleCore Admin",
+      "role": "ADMIN",
+      "active": true
+    },
+    {
+      "email": "user@scalecore.local",
+      "name": "ScaleCore User",
+      "role": "USER",
+      "active": true
+    }
+  ]
+}

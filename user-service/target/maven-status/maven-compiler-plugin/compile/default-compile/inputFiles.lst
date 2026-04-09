@@ -5,4 +5,5 @@ C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\user-service\s
 C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\user-service\src\main\java\com\scalecore\user\entity\UserProfile.java
 C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\user-service\src\main\java\com\scalecore\user\exception\GlobalExceptionMapper.java
 C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\user-service\src\main\java\com\scalecore\user\resource\UserResource.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\user-service\src\main\java\com\scalecore\user\service\UserSeedService.java
 C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\backend\user-service\src\main\java\com\scalecore\user\service\UserService.java
