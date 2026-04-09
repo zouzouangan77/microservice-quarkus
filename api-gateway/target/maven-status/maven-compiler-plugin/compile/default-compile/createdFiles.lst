@@ -1,1 +1,6 @@
+com\scalecore\gateway\config\GatewayConfig$Services.class
+com\scalecore\gateway\filter\RateLimitFilter.class
+com\scalecore\gateway\routing\ProxyResource.class
+com\scalecore\gateway\config\GatewayConfig.class
+com\scalecore\gateway\filter\JwtAuthFilter.class
 com\scalecore\gateway\GatewayResource.class

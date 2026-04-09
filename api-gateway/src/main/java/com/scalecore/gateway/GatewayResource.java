@@ -1,6 +1,9 @@
 package com.scalecore.gateway;
 
+import com.scalecore.gateway.config.GatewayConfig;
+
 import jakarta.annotation.security.PermitAll;
+import jakarta.inject.Inject;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
@@ -24,32 +27,35 @@ public class GatewayResource {
 
     private static final HttpClient HTTP_CLIENT = HttpClient.newHttpClient();
 
+    @Inject
+    GatewayConfig gatewayConfig;
+
     @POST
     @Path("/auth/token")
     @PermitAll
     public Response getToken(String body) {
-        return forward("POST", "http://localhost:8081/auth/token", null, body);
+        return forward("POST", gatewayConfig.services().auth() + "/auth/token", null, body);
     }
 
     @GET
     @Path("/users")
     @RolesAllowed({"admin", "user"})
     public Response users(@HeaderParam("Authorization") String authorizationHeader) {
-        return forward("GET", "http://localhost:8082/users", authorizationHeader, null);
+        return forward("GET", gatewayConfig.services().user() + "/users", authorizationHeader, null);
     }
 
     @POST
     @Path("/orders")
     @RolesAllowed("user")
     public Response createOrder(@HeaderParam("Authorization") String authorizationHeader, String body) {
-        return forward("POST", "http://localhost:8083/orders", authorizationHeader, body);
+        return forward("POST", gatewayConfig.services().order() + "/orders", authorizationHeader, body);
     }
 
     @GET
     @Path("/products")
     @RolesAllowed({"admin", "user"})
     public Response products(@HeaderParam("Authorization") String authorizationHeader) {
-        return forward("GET", "http://localhost:8084/products", authorizationHeader, null);
+        return forward("GET", gatewayConfig.services().product() + "/products", authorizationHeader, null);
     }
 
     private Response forward(String method, String url, String authorizationHeader, String body) {
