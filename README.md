@@ -10,6 +10,17 @@ Architecture microservices avec Quarkus, PostgreSQL (database per service), Kafk
 - order-service (port 8083)
 - product-service (port 8084)
 
+## Structure Docker locale
+
+- `docker-compose.yml`: base infra interne (reseau, healthchecks, init Kafka)
+- `docker-compose.override.yml`: surcharges dev (ports exposes, exemples hot reload)
+- `.env`: valeurs locales (non versionnees)
+- `.env.example`: template des variables
+- `keys/privateKey.pem`: cle privee JWT (auth-service uniquement)
+- `keys/publicKey.pem`: cle publique JWT (verif partages)
+- `scripts/init-kafka-topics.sh`: creation auto des topics `order.created` et `order.cancelled`
+- `scripts/wait-for-it.sh`: attente d'un host:port avant demarrage
+
 ## Pre-requis
 
 - Java 21
@@ -25,6 +36,37 @@ docker compose up -d
 Services lances:
 - Kafka + Zookeeper
 - 5 bases PostgreSQL dediees
+
+Kafka UI (optionnel):
+
+```bash
+docker compose --profile tools up -d kafka-ui
+```
+
+## Mode full Docker dev (infra + services + Kafka UI)
+
+Commande unique:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\start-dev-stack.ps1
+```
+
+Equivalent direct:
+
+```bash
+docker compose --profile services --profile tools up -d
+```
+
+Arret:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\stop-dev-stack.ps1
+```
+
+Notes:
+- Les 5 services Quarkus tournent en `quarkus:dev` dans des conteneurs Maven.
+- Le code source local est monte pour hot reload.
+- Les cles JWT sont montees depuis `./keys`.
 
 ## Build
 
