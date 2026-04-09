@@ -1,4 +1,10 @@
 package com.scalecore.user.dto;
+
+import com.scalecore.user.entity.User;
+
+import java.time.Instant;
+import java.util.UUID;
+
 // UserResponse.java — sortie
 public record UserResponse(
         UUID    id,

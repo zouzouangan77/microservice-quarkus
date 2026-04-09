@@ -1,18 +1,29 @@
 package com.scalecore.user.resource;
 
+import com.scalecore.user.dto.PagedResponse;
+import com.scalecore.user.dto.UpdateUserRequest;
+import com.scalecore.user.dto.UserResponse;
+import com.scalecore.user.service.UserService;
+import io.quarkus.security.Authenticated;
+import jakarta.inject.Inject;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
+import jakarta.ws.rs.DefaultValue;
+import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.ForbiddenException;
 import jakarta.ws.rs.GET;
-import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PUT;
+import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
-import com.scalecore.user.service.UserService;
-import com.scalecore.user.dto.PagedResponse;
-import com.scalecore.user.dto.UserResponse;
 import org.eclipse.microprofile.jwt.JsonWebToken;
+
+import java.util.UUID;
 
 @Path("/users")
 @Produces(MediaType.APPLICATION_JSON)
@@ -41,7 +52,7 @@ public class UserResource {
     @RolesAllowed({"USER", "ADMIN", "MODERATOR"})
     public UserResponse getUser(@PathParam("id") UUID id) {
         UUID requesterId = UUID.fromString(jwt.getSubject());
-        String role      = jwt.getGroups().iterator().next();
+        String role = jwt.getGroups().stream().findFirst().orElse("USER");
 
         // Un USER normal ne peut voir que son propre profil
         if (!id.equals(requesterId) && !"ADMIN".equals(role)) {
@@ -59,7 +70,7 @@ public class UserResource {
             @PathParam("id") UUID id,
             @Valid UpdateUserRequest req) {
 
-        UUID   requesterId   = UUID.fromString(jwt.getSubject());
+        UUID requesterId = UUID.fromString(jwt.getSubject());
         String requesterRole = jwt.getGroups().iterator().next();
 
         return userService.updateUser(id, requesterId, requesterRole, req);

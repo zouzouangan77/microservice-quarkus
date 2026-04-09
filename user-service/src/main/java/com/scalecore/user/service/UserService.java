@@ -1,23 +1,30 @@
 package com.scalecore.user.service;
 
-import com.scalecore.user.User;
 import com.scalecore.user.dto.PagedResponse;
-import javax.enterprise.context.ApplicationScoped;
-import javax.transaction.Transactional;
-import javax.ws.rs.BadRequestException;
-import javax.ws.rs.ForbiddenException;
-import javax.ws.rs.NotFoundException;
+import com.scalecore.user.dto.UpdateUserRequest;
+import com.scalecore.user.dto.UserResponse;
+import com.scalecore.user.entity.User;
+import com.scalecore.user.entity.UserProfile;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.transaction.Transactional;
+import jakarta.ws.rs.BadRequestException;
+import jakarta.ws.rs.ForbiddenException;
+import jakarta.ws.rs.NotFoundException;
 import java.util.List;
-
-
+import java.util.UUID;
 @ApplicationScoped
 public class UserService {
 
+    private User findUserByIdOrThrow(UUID id) {
+        return User.find("id", id)
+                .firstResultOptional()
+                .map(User.class::cast)
+                .orElseThrow(() -> new NotFoundException("Utilisateur introuvable : " + id));
+    }
+
     @Transactional
     public UserResponse getById(UUID id) {
-        User user = User.findByIdOptional(id)
-                .<NotFoundException>orElseThrow(() ->
-                        new NotFoundException("Utilisateur introuvable : " + id));
+        User user = findUserByIdOrThrow(id);
         return UserResponse.from(user);
     }
 
@@ -41,9 +48,7 @@ public class UserService {
     @Transactional
     public UserResponse updateUser(UUID targetId, UUID requesterId,
                                    String requesterRole, UpdateUserRequest req) {
-        User target = User.findByIdOptional(targetId)
-                .<NotFoundException>orElseThrow(() ->
-                        new NotFoundException("Utilisateur introuvable : " + targetId));
+        User target = findUserByIdOrThrow(targetId);
 
         // Règle : un USER ne peut modifier que son propre profil
         boolean isSelf  = targetId.equals(requesterId);
@@ -81,9 +86,7 @@ public class UserService {
             throw new BadRequestException("Vous ne pouvez pas désactiver votre propre compte");
         }
 
-        User user = User.findByIdOptional(targetId)
-                .<NotFoundException>orElseThrow(() ->
-                        new NotFoundException("Utilisateur introuvable"));
+        User user = findUserByIdOrThrow(targetId);
 
         user.active = false; // soft delete — on ne supprime jamais
     }

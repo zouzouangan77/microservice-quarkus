@@ -1,3 +1,8 @@
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\user-service\src\main\java\com\scalecore\user\CreateUserRequest.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\user-service\src\main\java\com\scalecore\user\UserEntity.java
-C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\user-service\src\main\java\com\scalecore\user\UserResource.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\user-service\src\main\java\com\scalecore\user\dto\PagedResponse.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\user-service\src\main\java\com\scalecore\user\dto\UpdateUserRequest.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\user-service\src\main\java\com\scalecore\user\dto\UserResponse.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\user-service\src\main\java\com\scalecore\user\entity\User.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\user-service\src\main\java\com\scalecore\user\entity\UserProfile.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\user-service\src\main\java\com\scalecore\user\exception\GlobalExceptionMapper.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\user-service\src\main\java\com\scalecore\user\resource\UserResource.java
+C:\Users\zouzo\Documents\projet_dev\microservices-quarkus\user-service\src\main\java\com\scalecore\user\service\UserService.java

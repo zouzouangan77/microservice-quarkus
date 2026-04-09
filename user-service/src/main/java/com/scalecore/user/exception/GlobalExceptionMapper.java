@@ -1,4 +1,4 @@
-package com.scalecore.user.dto;
+package com.scalecore.user.exception;
 
 import jakarta.validation.ConstraintViolationException;
 import jakarta.ws.rs.BadRequestException;
