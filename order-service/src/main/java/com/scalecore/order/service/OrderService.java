@@ -56,14 +56,7 @@ public class OrderService {
         // 3. Publier APRÈS le persist (mais dans la même méthode @Transactional)
         //    Quarkus publie effectivement après le commit de la transaction
         OrderCreatedEvent event = OrderCreatedEvent.from(order);
-        orderCreatedEmitter.send(event)
-            .whenComplete((result, ex) -> {
-                if (ex != null) {
-                    Log.errorf("Échec publication Kafka pour order %s : %s",
-                        order.id, ex.getMessage());
-                    // En production : stocker dans une outbox table plutôt que logger
-                }
-            });
+        orderCreatedEmitter.send(event);
 
         return OrderResponse.from(order);
     }

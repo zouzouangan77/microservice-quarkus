@@ -21,6 +21,7 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import org.eclipse.microprofile.jwt.JsonWebToken;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.UUID;
 
@@ -37,7 +38,7 @@ public class OrderResource {
     @RolesAllowed({"USER", "ADMIN"})
     @Transactional
     public Response createOrder(@Valid OrderRequest req) {
-        UUID userId = UUID.fromString(jwt.getSubject());
+        UUID userId = requesterId();
         OrderResponse order = orderService.createOrder(userId, req);
         return Response.status(201).entity(order).build();
     }
@@ -45,14 +46,14 @@ public class OrderResource {
     @GET
     @RolesAllowed({"USER", "ADMIN"})
     public List<OrderResponse> myOrders() {
-        return orderService.getUserOrders(UUID.fromString(jwt.getSubject()));
+        return orderService.getUserOrders(requesterId());
     }
 
     @GET
     @Path("/{id}")
     @RolesAllowed({"USER", "ADMIN"})
     public OrderResponse getOrder(@PathParam("id") UUID id) {
-        UUID   me   = UUID.fromString(jwt.getSubject());
+        UUID   me   = requesterId();
         String role = jwt.getGroups().iterator().next();
         return orderService.getOrder(id, me, role);
     }
@@ -63,8 +64,18 @@ public class OrderResource {
     public OrderResponse updateStatus(
             @PathParam("id") UUID id,
             @QueryParam("status") Order.OrderStatus newStatus) {
-        UUID   me   = UUID.fromString(jwt.getSubject());
+        UUID   me   = requesterId();
         String role = jwt.getGroups().iterator().next();
         return orderService.updateStatus(id, me, role, newStatus);
+    }
+
+    private UUID requesterId() {
+        String subject = jwt.getSubject();
+        try {
+            return UUID.fromString(subject);
+        } catch (IllegalArgumentException ex) {
+            // Compatibility fallback for numeric/non-UUID subjects emitted by auth-service.
+            return UUID.nameUUIDFromBytes(("auth-sub:" + subject).getBytes(StandardCharsets.UTF_8));
+        }
     }
 }

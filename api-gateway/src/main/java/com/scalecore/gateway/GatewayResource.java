@@ -53,9 +53,16 @@ public class GatewayResource {
 
     @POST
     @Path("/orders")
-    @RolesAllowed("USER")
+    @RolesAllowed({"ADMIN", "USER"})
     public Response createOrder(@HeaderParam("Authorization") String authorizationHeader, String body) {
         return forward("POST", gatewayConfig.services().order() + "/orders", authorizationHeader, body);
+    }
+
+    @GET
+    @Path("/orders")
+    @RolesAllowed({"ADMIN", "USER"})
+    public Response orders(@HeaderParam("Authorization") String authorizationHeader) {
+        return forward("GET", gatewayConfig.services().order() + "/orders", authorizationHeader, null);
     }
 
     @GET
